@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the audit version and the pinned policy when reproducing these results."
+type: software
+title: "Zero Drift Information Audit"
+authors:
+  - family-names: Gibson
+    given-names: Matthew Scott
+    affiliation: Crimson Symphony Media LLC
+    orcid: "https://orcid.org/0009-0001-4167-201X"
+version: "1.0.0"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - finite-state machines
+  - reproducibility
+  - information loss
+  - planar rigidity
+  - Greek isopsephy

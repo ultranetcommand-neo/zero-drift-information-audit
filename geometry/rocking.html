@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Which joint stops the rocking? · T73</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#f0f7fb;--muted:#afc4d4;--teal:#70dcd2;--gold:#ffcd64;--purple:#c4a7ff;--line:#294153;--bg:#081524}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:26px clamp(16px,4vw,46px)}
+header,footer,.stats,.key,.tools,.pick{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}
+header,footer,.stats,.tools{justify-content:space-between}
+header,.caps{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--teal)}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+h1{font-size:clamp(28px,4vw,46px);line-height:1.08;letter-spacing:-.04em;margin:22px 0 8px}
+p{margin:4px 0;color:var(--muted)}
+.tools{margin:22px 0 16px}
+button{border:1px solid #425870;background:#112438;color:var(--ink);border-radius:8px;padding:10px 14px;font:600 14px/1.5 system-ui;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button[aria-pressed=true]{color:var(--purple);border-color:var(--purple);background:#30294c}
+#play{background:var(--teal);color:#082b34;min-width:152px}
+#play:disabled{background:#20354a;color:#acc4d2;cursor:default}
+.pick{gap:6px}
+.layout{display:grid;grid-template-columns:1.43fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.frame{display:flex;flex-direction:column;justify-content:space-around;padding:18px}
+.stats{font:600 13px/1.5 ui-monospace,monospace;color:var(--teal)}
+#counts{color:var(--muted)}
+canvas{display:block;width:100%}
+#all{aspect-ratio:80 / 68}
+.key{font-size:12px;color:var(--muted);gap:4px 16px;justify-content:center}
+.key span:before{content:'';display:inline-block;width:8px;height:8px;background:var(--c);border-radius:100%;margin-right:6px}
+aside{background:#0e2032;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+aside>section{padding:18px 20px}
+h2{margin:0 0 8px;font-size:20px;line-height:1.25;letter-spacing:-.02em}
+aside p,footer{font-size:14px;line-height:1.55}
+.details{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--line);background:#0a1929}
+figure{margin:0;padding:14px 6px}
+figure+figure{border-left:1px solid var(--line)}
+figure canvas{aspect-ratio:1.14}
+figcaption{text-align:center;color:var(--muted);font:600 12px/1.4 ui-monospace,monospace}
+figcaption b{display:block;font:600 16px system-ui;color:var(--ink);margin-bottom:4px}
+#angle{color:var(--gold)}
+output{font-variant-numeric:tabular-nums}
+footer{color:var(--muted);margin-top:14px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--line)}.tools{justify-content:center}.frame{padding:12px}.pick{display:grid;grid-template-columns:1fr 1fr;width:100%}#play{width:100%}.stats{gap:5px;font-size:12px}header{font-size:11px}button{padding-inline:5px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>The Logos Invariant</span><span style="color:var(--muted)">T73 &nbsp; / &nbsp; Planar rigidity</span></header>
+<h1>Which joint stops the rocking?</h1>
+<p>Remove 666 joints from the center of a 73-row triangle. Play the motion, then restore a corner.</p>
+<div class="tools">
+<button id="play">Play motion</button>
+<div class="pick" role="group" aria-label="Restored joints">
+<button data-mode="0" aria-pressed="true">Open frame</button>
+<button data-mode="1" aria-pressed="false">Restore left</button>
+<button data-mode="2" aria-pressed="false">Restore right</button>
+<button data-mode="3" aria-pressed="false">Restore both</button>
+</div>
+</div>
+<div class="layout">
+<section class="frame">
+<div class="stats"><span id="counts"></span><output id="angle" aria-live="off"></output></div>
+<canvas id="all" role="img" aria-label="Triangular framework with two fixed lower triangles and one upper triangle. Two short links span the narrow gaps just below the gold row."></canvas>
+<div class="key">
+<span style="--c:var(--teal)">Original joint</span><span style="--c:var(--gold)">Row 37</span>
+<span style="--c:#ff947d">Link</span><span style="--c:var(--purple)">Repair</span>
+</div>
+</section>
+<aside>
+<section aria-live="polite" aria-atomic="true">
+<h2 id="mode"></h2>
+<p id="explain"></p>
+</section>
+<div class="details">
+<figure><figcaption><b>Left corner</b>Row 38 · Pin 2</figcaption>
+<canvas id="left" role="img" aria-label="Magnified view of position 2 in row 38"></canvas></figure>
+<figure><figcaption><b>Right corner</b>Row 38 · Pin 37</figcaption>
+<canvas id="right" role="img" aria-label="Magnified view of position 37 in row 38"></canvas></figure>
+</div>
+<section>
+<h2>Two positions out of 666</h2>
+<p>Either upper corner of the missing triangle braces the frame when its four neighboring bars return with it. Each other single placement leaves the top free to rock.</p>
+<p style="margin-top:9px">Positions count from the left, starting at 1. A repair returns the frame to its original alignment first.</p>
+</section>
+</aside>
+</div>
+<footer>Illustrative motion of rigid bars and freely turning pins in a plane. Row 73 is fixed. The model omits gravity, material strength and masonry contact.</footer>
+</main>
+<script>
+'use strict';
+// SPDX-License-Identifier: Apache-2.0
+const byId = id => document.getElementById(id);
+const h = Math.sqrt(3)/2, maxAngle = Math.PI/180;
+const teal = '#70dcd2', gold = '#ffcd64', lavender = '#c4a7ff', coral = '#ff947d';
+const buttons = document.querySelectorAll('[data-mode]');
+let mode = 0, running = false, theta = 0, phase = 0, last = null, timer = 0;
+
+// Positions in units of a single bar. Row 37 has endpoints x = +/-18.
+// Rotate the cap and translate it to satisfy both unit-length equations.
+function pose(t){
+  const c = Math.cos(t), s = Math.sin(t), dx = 18.5 - 18*c, dy = -18*s;
+  const f = Math.sqrt(1/(dx*dx+dy*dy)-1);
+  return {c,s,x:dy*f,y:h-dx*f};
+}
+function framework(repairs){
+  const nodes=[], table=new Map(), edges=[];
+  for(let r=1;r<=73;r++) for(let j=1;j<=r;j++){
+    const gap = r>=38 && j>r-37 && j<=37;
+    if(gap && !(r===38 && ((j===2 && (repairs&1)) || (j===37 && (repairs&2))))) continue;
+    const p = {r,j,ox:j-(r+1)/2,oy:h*(r-37),gap};
+    nodes.push(p);
+    for(const key of [100*r+j-1,100*(r-1)+j-1,100*(r-1)+j]){
+      const q=table.get(key);
+      if(q) edges.push({p,q,kind:p.gap||q.gap?2:(r===38&&q.r===37?1:0)});
+    }
+    table.set(100*r+j,p);
+  }
+  return {nodes,edges};
+}
+let frame = framework(mode);
+function draw(id,side){
+  const canvas=byId(id), box=canvas.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+  const w=box.width, height=box.height;
+  if(!w||!height) return;
+  const ww=Math.round(w*dpr), hh=Math.round(height*dpr);
+  if(canvas.width!==ww || canvas.height!==hh){canvas.width=ww;canvas.height=hh}
+  const ctx=canvas.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,height);
+  const k=side?Math.min(w/4.2,height/3.65):Math.min(w/79,height/68);
+  ctx.translate(w/2-k*side*17.8,height/2-(side?.86:0)*k);
+  ctx.scale(k,k);
+  const near = p => !side || (Math.abs(p.oy-.86)<3.4 && Math.abs(p.ox-side*17.8)<3.9);
+  ctx.lineCap='round';
+  for(const {p,q,kind} of frame.edges){
+    if(!near(p)||(!side&&!kind)) continue;
+    ctx.strokeStyle=['#55758d',coral,lavender][kind];
+    ctx.lineWidth=side?(kind?.068:.042):.35;
+    ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();
+  }
+  function dot(x,y,r,color,ring=false){
+    ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);
+    if(ring){ctx.lineWidth=side?.037:.16;ctx.strokeStyle=color;ctx.stroke()}
+    else {ctx.fillStyle=color;ctx.fill()}
+  }
+  for(const p of frame.nodes){
+    if(!near(p)) continue;
+    dot(p.x,p.y,side?.123:.282,p.gap?lavender:p.r===37?gold:teal);
+    if(p.gap) dot(p.x,p.y,side?.207:.62,lavender,true);
+  }
+  if(!side){
+    for(const sign of [-1,1]) dot(sign*18.25,h/2,1.52,(mode&(sign<0?1:2))?lavender:coral,true);
+    ctx.strokeStyle='#afc4d4';ctx.lineWidth=.16;
+    ctx.beginPath();ctx.moveTo(-36.5,36*h+.75);ctx.lineTo(36.5,36*h+.75);ctx.stroke();
+  }
+}
+function render(){
+  const a=pose(theta);
+  for(const p of frame.nodes){
+    p.x=p.r<=37?a.x+a.c*p.ox-a.s*p.oy:p.ox;
+    p.y=p.r<=37?a.y+a.s*p.ox+a.c*p.oy:p.oy;
+  }
+  draw('all',0);draw('left',-1);draw('right',1);
+  byId('angle').value='Tilt '+(theta/maxAngle).toFixed(2)+'°';
+}
+function tick(now){
+  if(!running) return;
+  if(last!==null) phase+=Math.min(now-last,70)*2*Math.PI/4600;
+  last=now;theta=maxAngle*Math.sin(phase);
+  render();timer=requestAnimationFrame(tick);
+}
+function play(flag){
+  running=flag && !mode;last=null;
+  cancelAnimationFrame(timer);
+  if(running) timer=requestAnimationFrame(tick);
+  byId('play').disabled=!!mode;
+  byId('play').textContent=mode?'Motion locked':running?'Pause motion':'Play motion';
+}
+function select(m){
+  mode=m; theta=phase=0; play(false);
+  for(const b of buttons)b.setAttribute('aria-pressed',Number(b.dataset.mode)===m);
+  frame=framework(m);
+  byId('counts').textContent=frame.nodes.length.toLocaleString('en-US')+' / 2,701 joints';
+  byId('mode').textContent=m?'Locked · 0 free motions':'Open · 1 free motion';
+  byId('explain').textContent=m?
+    ['','The left joint alone stops the motion.','The right joint alone stops the motion.','Both joints are in place. Either one would suffice.'][m]+' Choose Open frame to release the top.':
+    'Two links of fixed length connect the top to the lower triangles. Both can pivot as the top rocks through ±1°. Watch the coral links below.';
+  render();
+}
+for(const b of buttons)b.onclick=()=>select(Number(b.dataset.mode));
+byId('play').onclick=()=>play(!running);
+window.addEventListener('resize',render);
+select(0);
+</script>
+</body>
+</html>

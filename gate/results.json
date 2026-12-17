@@ -1,0 +1,214 @@
+{
+  "policy": "https://github.com/ultranetcommand-neo/Crimson_OS_Zero_Drift_Gate/blob/e1118f72fb4e641c6adc48b6bfaf66be2ab6246f/artifacts/policy_v2_3_1920b.lut",
+  "sha256": "24c980c1ba077cd4d710da6439c33c29b033528d7ae84aa3063451dee61e09ab",
+  "starts": 48,
+  "phase_set_sizes": [
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25
+  ],
+  "swaps_replayed": 540480,
+  "swaps_accepted": 0,
+  "nonidentity_permutations_counted_by_proof": 528810816,
+  "nonidentity_permutations_accepted_by_proof": 0,
+  "conditional_on_validity": {
+    "original_sum": {
+      "traces": 24384,
+      "groups": 10987,
+      "ambiguous_groups": 2332,
+      "correct": 21015,
+      "errors": 3369,
+      "best_percent": 86.18356299212599,
+      "max_distinct_destinations": 4,
+      "fixed_side_bits_for_destination": 2
+    },
+    "renamed_sum": {
+      "traces": 24384,
+      "groups": 14361,
+      "ambiguous_groups": 1564,
+      "correct": 22436,
+      "errors": 1948,
+      "best_percent": 92.01115485564304,
+      "max_distinct_destinations": 4,
+      "fixed_side_bits_for_destination": 2
+    },
+    "full_unordered_codes": {
+      "traces": 24384,
+      "groups": 24384,
+      "ambiguous_groups": 0,
+      "correct": 24384,
+      "errors": 0,
+      "best_percent": 100.0,
+      "max_distinct_destinations": 1,
+      "fixed_side_bits_for_destination": 0
+    }
+  },
+  "original_sum_by_length": {
+    "2": {
+      "traces": 192,
+      "groups": 192,
+      "ambiguous_groups": 0,
+      "correct": 192,
+      "errors": 0,
+      "best_percent": 100.0,
+      "max_distinct_destinations": 1,
+      "fixed_side_bits_for_destination": 0
+    },
+    "3": {
+      "traces": 384,
+      "groups": 363,
+      "ambiguous_groups": 1,
+      "correct": 383,
+      "errors": 1,
+      "best_percent": 99.73958333333333,
+      "max_distinct_destinations": 2,
+      "fixed_side_bits_for_destination": 1
+    },
+    "4": {
+      "traces": 768,
+      "groups": 668,
+      "ambiguous_groups": 8,
+      "correct": 760,
+      "errors": 8,
+      "best_percent": 98.95833333333333,
+      "max_distinct_destinations": 2,
+      "fixed_side_bits_for_destination": 1
+    },
+    "5": {
+      "traces": 1536,
+      "groups": 1136,
+      "ambiguous_groups": 67,
+      "correct": 1464,
+      "errors": 72,
+      "best_percent": 95.3125,
+      "max_distinct_destinations": 3,
+      "fixed_side_bits_for_destination": 2
+    },
+    "6": {
+      "traces": 3072,
+      "groups": 1882,
+      "ambiguous_groups": 222,
+      "correct": 2828,
+      "errors": 244,
+      "best_percent": 92.05729166666667,
+      "max_distinct_destinations": 3,
+      "fixed_side_bits_for_destination": 2
+    },
+    "7": {
+      "traces": 6144,
+      "groups": 2818,
+      "ambiguous_groups": 630,
+      "correct": 5335,
+      "errors": 809,
+      "best_percent": 86.83268229166667,
+      "max_distinct_destinations": 4,
+      "fixed_side_bits_for_destination": 2
+    },
+    "8": {
+      "traces": 12288,
+      "groups": 3928,
+      "ambiguous_groups": 1404,
+      "correct": 10053,
+      "errors": 2235,
+      "best_percent": 81.8115234375,
+      "max_distinct_destinations": 4,
+      "fixed_side_bits_for_destination": 2
+    }
+  },
+  "order_example": {
+    "start": 0,
+    "ops_50_56": 18,
+    "ops_56_50": null
+  },
+  "collision_examples": [
+    {
+      "start": 0,
+      "length": 4,
+      "total": 262,
+      "paths": [
+        {
+          "codes": [
+            50,
+            44,
+            71,
+            97
+          ],
+          "destination": 35
+        },
+        {
+          "codes": [
+            50,
+            56,
+            68,
+            88
+          ],
+          "destination": 37
+        }
+      ]
+    },
+    {
+      "start": 1,
+      "length": 8,
+      "total": 785,
+      "paths": [
+        {
+          "codes": [
+            3,
+            31,
+            72,
+            84,
+            116,
+            129,
+            152,
+            198
+          ],
+          "destination": 17
+        },
+        {
+          "codes": [
+            50,
+            55,
+            2,
+            93,
+            111,
+            129,
+            151,
+            194
+          ],
+          "destination": 19
+        },
+        {
+          "codes": [
+            3,
+            31,
+            71,
+            97,
+            107,
+            132,
+            168,
+            176
+          ],
+          "destination": 21
+        },
+        {
+          "codes": [
+            3,
+            31,
+            72,
+            85,
+            103,
+            146,
+            168,
+            177
+          ],
+          "destination": 23
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "histories_from_start_length_and_sum": 10987,
+  "renamed_histories_from_start_length_and_sum": 14361,
+  "renamed_histories_when_destination_known": 16053,
+  "renamed_max_histories_per_summary": 19,
+  "endpoints_for_24_8_821": {
+    "42": 1,
+    "44": 21
+  },
+  "valid_paths": 24384,
+  "summary_fields": [
+    "start",
+    "length",
+    "sum",
+    "destination"
+  ],
+  "distinct_summaries": 13687,
+  "best_exact_history_percent": 56.13106955380577,
+  "groups_by_size": {
+    "1": 8728,
+    "2": 2664,
+    "3": 1035,
+    "4": 503,
+    "5": 275,
+    "6": 171,
+    "7": 106,
+    "8": 72,
+    "9": 42,
+    "10": 20,
+    "11": 25,
+    "12": 17,
+    "13": 8,
+    "14": 9,
+    "15": 3,
+    "16": 3,
+    "17": 3,
+    "20": 2,
+    "21": 1
+  },
+  "max_histories_per_summary": 21,
+  "number_of_maximal_groups": 1,
+  "worst_case_bits_with_summary": 5,
+  "worst_case_bits_with_start_and_length": 8,
+  "round_trips_per_labeling": 24384,
+  "largest_group": {
+    "start": 24,
+    "length": 8,
+    "sum": 821,
+    "destination": 44,
+    "paths": [
+      {
+        "ops": [
+          23,
+          44,
+          71,
+          88,
+          108,
+          133,
+          156,
+          198
+        ],
+        "branch_byte_hex": "0f"
+      },
+      {
+        "ops": [
+          23,
+          44,
+          71,
+          89,
+          112,
+          128,
+          156,
+          198
+        ],
+        "branch_byte_hex": "1b"
+      },
+      {
+        "ops": [
+          23,
+          44,
+          72,
+          92,
+          103,
+          133,
+          156,
+          198
+        ],
+        "branch_byte_hex": "27"
+      },
+      {
+        "ops": [
+          23,
+          44,
+          72,
+          92,
+          104,
+          137,
+          151,
+          198
+        ],
+        "branch_byte_hex": "2d"
+      },
+      {
+        "ops": [
+          23,
+          44,
+          72,
+          93,
+          107,
+          128,
+          156,
+          198
+        ],
+        "branch_byte_hex": "33"
+      },
+      {
+        "ops": [
+          23,
+          44,
+          72,
+          93,
+          108,
+          132,
+          151,
+          198
+        ],
+        "branch_byte_hex": "39"
+      },
+      {
+        "ops": [
+          23,
+          44,
+          72,
+          93,
+          108,
+          133,
+          155,
+          193
+        ],
+        "branch_byte_hex": "3c"
+      },
+      {
+        "ops": [
+          24,
+          48,
+          67,
+          92,
+          103,
+          133,
+          156,
+          198
+        ],
+        "branch_byte_hex": "87"
+      },
+      {
+        "ops": [
+          24,
+          48,
+          67,
+          92,
+          104,
+          137,
+          151,
+          198
+        ],
+        "branch_byte_hex": "8d"
+      },
+      {
+        "ops": [
+          24,
+          48,
+          67,
+          93,
+          107,
+          128,
+          156,
+          198
+        ],
+        "branch_byte_hex": "93"
+      },
+      {
+        "ops": [
+          24,
+          48,
+          67,
+          93,
+          108,
+          132,
+          151,
+          198
+        ],
+        "branch_byte_hex": "99"
+      },
+      {
+        "ops": [
+          24,
+          48,
+          67,
+          93,
+          108,
+          133,
+          155,
+          193
+        ],
+        "branch_byte_hex": "9c"
+      },
+      {
+        "ops": [
+          24,
+          48,
+          68,
+          97,
+          103,
+          132,
+          151,
+          198
+        ],
+        "branch_byte_hex": "b1"
+      },
+      {
+        "ops": [
+          24,
+          48,
+          68,
+          97,
+          103,
+          133,
+          155,
+          193
+        ],
+        "branch_byte_hex": "b4"
+      },
+      {
+        "ops": [
+          24,
+          49,
+          71,
+          88,
+          107,
+          128,
+          156,
+          198
+        ],
+        "branch_byte_hex": "c3"
+      },
+      {
+        "ops": [
+          24,
+          49,
+          71,
+          88,
+          108,
+          132,
+          151,
+          198
+        ],
+        "branch_byte_hex": "c9"
+      },
+      {
+        "ops": [
+          24,
+          49,
+          71,
+          88,
+          108,
+          133,
+          155,
+          193
+        ],
+        "branch_byte_hex": "cc"
+      },
+      {
+        "ops": [
+          24,
+          49,
+          71,
+          89,
+          112,
+          128,
+          155,
+          193
+        ],
+        "branch_byte_hex": "d8"
+      },
+      {
+        "ops": [
+          24,
+          49,
+          72,
+          92,
+          103,
+          132,
+          151,
+          198
+        ],
+        "branch_byte_hex": "e1"
+      },
+      {
+        "ops": [
+          24,
+          49,
+          72,
+          92,
+          103,
+          133,
+          155,
+          193
+        ],
+        "branch_byte_hex": "e4"
+      },
+      {
+        "ops": [
+          24,
+          49,
+          72,
+          93,
+          107,
+          128,
+          155,
+          193
+        ],
+        "branch_byte_hex": "f0"
+      }
+    ]
+  }
+}
